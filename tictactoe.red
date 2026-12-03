@@ -5,8 +5,6 @@ Red [
     Deps:   Red 0.6.6
 ]
 
-#include %/usr/local/lib/red/window.red
-
 FIRST-PLAYER: "O"
 DELAY: 0.5
 INF: 10
@@ -216,7 +214,7 @@ init-ttt: does [
         computer-turn
         computer-move/extra: true
     ]]]
-    append ttt reduce [to-set-word "again" 'button 'disabled "Again?" [if face/enabled? [window.update face unview]]
+    append ttt reduce [to-set-word "again" 'button 'disabled "Again?" [if face/enabled? [unview]]
     
     ]
     append ttt reduce ['button "Quit" [quit]]
@@ -229,5 +227,5 @@ forever [
     player: FIRST-PLAYER
     count: 0
     ttt: layout init-ttt
-    view/options ttt [offset: window.offset]
+    view ttt
 ]

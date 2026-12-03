@@ -21,15 +21,6 @@ GLIBC_TUNABLES=glibc.rtld.execstack=2 red-toolchain -r tictactoe.red  # release 
 - When scripting a run, stdout is lost if the process is killed while a window is open — log to a file with `write/append` instead. Button clicks can be simulated with `do-actor square5 none 'click`.
 - There are no tests, linter, or build system. The program is GUI-only (`Needs: View`), so verification means launching it and playing.
 
-## External dependency
-
-`tictactoe.red` does `#include %/usr/local/lib/red/window.red` — an absolute path to a file **outside this repo** (a separate personal library repo at `/usr/local/lib/red/`). It provides:
-
-- `window.offset` — global remembering where the window was last positioned
-- `window.update face` — records the current window offset (called before `unview` on "Again?")
-
-The script will not load without that file. Changes to window-positioning behavior belong in that library, not here.
-
 ## Architecture
 
 The file has three layers, top to bottom:
