@@ -2,7 +2,7 @@ Red [
     Title:  "Tic Tac Toe"
     Author: "Jonathan Huston"
     Needs:  View
-    Deps:   Red 0.6.3
+    Deps:   Red 0.6.6
 ]
 
 #include %/usr/local/lib/red/window.red
@@ -31,7 +31,7 @@ update-board: function [
     board player move
 ] [
     col: (move - 1) % 3 + 1
-    row: (move - 1) / 3 + 1
+    row: (to-integer (move - 1) / 3) + 1
     board/:row/:col: player
 ]
 
@@ -178,14 +178,16 @@ computer-turn: function [
     /extern board player count
 ] [
     computer-move/enabled?: false
-    view ttt
+    show ttt
+    do-events/no-wait
     forever [
         move: first minimax board player count
         square: get to-word rejoin ["square" form move]
         play-square square
         if count > 1 [wait DELAY]
         if any [(not computer-move/extra) again/enabled?] [break]
-        view ttt
+        show ttt
+        do-events/no-wait
     ]
     if (not again/enabled?) [computer-move/enabled?: true]
 ]
