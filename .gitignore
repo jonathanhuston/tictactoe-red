@@ -1,0 +1,8 @@
+Icon?
+.DS_Store
+libRedRT.dylib
+libRedRT.so
+libRedRT-defs.r
+libRedRT-extras.r
+libRedRT-include.red
+tictactoe
